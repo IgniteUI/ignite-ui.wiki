@@ -22,7 +22,7 @@ In order to contribute code to a new feature, you need to follow these guideline
 
 1. Work on implementation in your fork
 2. Follow a test-driven development process (TDD) to ensure full code coverage, or make sure that you include unit tests that cover all of the newly added code
-3. Document all newly added public methods, events, and options
+3. Document all newly added public methods, events, and options [Documentation Guideline](https://github.com/IgniteUI/ignite-ui/wiki/API-Documentation-Guidelines)
 4. Make sure all static code analysis and unit tests pass before opening a pull request
 5. Reference the issue you've been working on in your pull request
 
