@@ -17,3 +17,14 @@ When fixing a bug you need to follow these guidelines:
 3. Run JSHint, JSCS, Unit tests and make sure they all pass
 4. Pull request your changes and reference the issue
 
+# New feature development
+In order to contribute code to a new feature, you need to follow these guidelines.
+
+1. Work on implementation in your fork
+2. Follow a test-driven development process (TDD) to ensure full code coverage, or make sure that you include unit tests that cover all of the newly added code
+3. Document all newly added public methods, events, and options
+4. Make sure all static code analysis and unit tests pass before opening a pull request
+5. Reference the issue you've been working on in your pull request
+
+
+
