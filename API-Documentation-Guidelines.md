@@ -187,9 +187,11 @@ For example if the iggrid has option autoGenerateColumns with description which 
 
 API Parser supports code snippet extraction from comment. Code snippets can be extracted from options, methods and events. The pattern which is used for code snippets extraction is as it follows:
 
-\``` code snippet goes here ```
+```
+``` code snippet goes here ```
+```
 
-Everything between the \``` and ``` is extracted and replaced from the comment. Here are examples how to enter code snippets inside the comments
+Everything between the \`\`\` and \`\`\` is extracted and replaced from the comment. Here are examples how to enter code snippets inside the comments
 
 ## Methods
 ```
@@ -199,9 +201,9 @@ addNode: function (node, parent, nodeIndex) {
 	New nodes are Skipped to the root
 	or to a specified parent node.
 
-	````
+	```
 		$(".selector").igTree("addNode", {Text: "New Node"}, parentNode);
-	````
+	```
 		paramType="object" optional="false" Specifies the data used to create the new node.
 		paramType="object" optional="true" Specifies the jQuery object of the parent node the nodes are to be appended to.
 		paramType="number" optional="true" Specifies the index at which the node to be inserted.
