@@ -74,3 +74,189 @@ findNodesByText: function (text, parent) {
 	...
 }
 ```
+
+# Ignored flag
+
+
+If option/method/event needs to be ignored/skipped from being parsed *@Ignored@* flag should be included into the description. The purpose of the flag is to hide public option/method/event from a derived widget. The flag could also be applied on complex options and their members, as well as choice options which could be used in case the derived widget doesn’t support every specific choice. 
+
+# Deprecated flag
+
+If option/method/event needs to be marked as deprecated into the API, *@Deprecated@* flag should be included into the description. 
+The examples combine both skipped and deprecated flag
+
+## Option Examples
+
+
+	/* type="string" @Ignored@ Sets gets options supported by the igValidator widget.
+		Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,
+		while similar options of the editor work to prevent wrong values from being entered.
+	*/
+	property1: "property1",
+	/* type="string" Sets gets options supported by the igValidator widget.
+		Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,
+		while similar options of the editor work to prevent wrong values from being entered.
+	*/
+	property2: "property2",
+	/* type="string" @Deprecated@ Sets gets options supported by the igValidator widget.
+		Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,
+		while similar options of the editor work to prevent wrong values from being entered.
+	*/
+	property3: "property3",
+	/* type="off|biState|triState"  Gets the type of checkboxes rendered before the tree nodes. Can be set only at initialization.
+		off type="string" Checkboxes are turned off and not rendered for the tree.
+		biState type="string" @Deprecated@ Checkboxes are rendered and support two states (checked and unchecked). Checkboxes do not cascade down or up in this mode.
+		triState type="string"  @Ignored@  Checkboxes are rendered and support three states (checked, partial and unchecked). Checkboxes cascade up and down in this mode.
+	*/
+	property4: "property4",
+	/* type="string|number|null" @Deprecated@ Gets sets how the height of the control can be set."
+		string The height width can be set in pixels (px) and percentage (%).
+		number The height width can be set as a number in pixels.
+		null type="object" will fit the tree inside its parent container, if no other widths are defined.
+	*/
+	property5: null,
+	/* type="stranen|nenujen" @Deprecated@ Gets sets how the height of the control can be set."
+		stranen The height width can be set in pixels (px) and percentage (%).
+				
+	*/
+	property6: null
+```
+settings: {
+			
+	/* @Deprecated@ Settings related to built-in paging functionality */
+	paging: {
+		/* type="bool" Paging is not enabled by default */
+		enabled: false,
+		/* type="remote|local" Type @Deprecated@ for the paging operation 
+		local type="string" Data is paged client-side.
+		remote type="string" @Ignored@ A remote request is done and URL params encoded 
+		*/
+		type: "remote",
+	}
+}
+```
+## Event Examples
+```
+events: {
+
+	/* cancel="false" fired before @Deprecated@ databinding is performed
+		Function takes arguments evt and ui.
+		Use ui.owner to get a reference to the tree performing databinding.
+	*/
+	dataBinding: "dataBinding",
+	/* fired after databinding @Ignored@ is finished
+		Function takes arguments evt and ui.
+		Use ui.owner to get a reference to the tree performing databinding.
+		Use ui.dataView to get a reference to the data the tree has been databound to.
+	*/
+	dataBound: "dataBound"
+}
+```
+## Methods Examples
+```
+checkState: function (node) {
+
+	/* Returns true if the provided node has its @Ignored@ checkstate checked and false otherwise.
+		paramType="object" optional="false" Specifies the jQuery object of the node element.
+		returnType="string" The checkbox state of the node.
+	*/
+},
+
+checkStateDep: function (node) {
+
+	/* Returns true if the provided node has @Deprecated@ its checkstate checked and false otherwise.
+		paramType="object" optional="false" Specifies the jQuery object of the node element.
+		returnType="string" The checkbox state of the node.
+	*/
+}
+```
+# Links inside the descriptions
+
+The API parser supports two types of links inside description of option/method/event. 
+* 	Directs link – if somewhere into the description there is a token (chunk) matching http(s):// - this will automatically be replaced with anchor tag containing href and title matching the value. 
+*	Mark Down format links – if somewhere into the description there is a token (chunk) matching `[link title](href)` – the parser will replace the matching groups with anchor tag – where the title will be extracted from the contents inside the [ ], and the href attribute will be extracted from the contents inside ( ). 
+
+# Option Reference inside description
+
+The API Parser now supports option/event/method link reference inside description.
+
+For example if the iggrid has option autoGenerateColumns with description which talks about columns and we need a link to columns option - the link format inside the description should be as it follows:
+`[columns]("ui.iggrid#options:columns")`
+
+# Code Snippets inside comments
+
+API Parser supports code snippet extraction from comment. Code snippets can be extracted from options, methods and events. The pattern which is used for code snippets extraction is as it follows:
+
+\``` code snippet goes here ```
+
+Everything between the \``` and ``` is extracted and replaced from the comment. Here are examples how to enter code snippets inside the comments
+
+## Methods
+```
+addNode: function (node, parent, nodeIndex) {
+
+	/* Adds a new array of nodes to the tree.
+	New nodes are Skipped to the root
+	or to a specified parent node.
+
+	````
+		$(".selector").igTree("addNode", {Text: "New Node"}, parentNode);
+	````
+		paramType="object" optional="false" Specifies the data used to create the new node.
+		paramType="object" optional="true" Specifies the jQuery object of the parent node the nodes are to be appended to.
+		paramType="number" optional="true" Specifies the index at which the node to be inserted.
+	*/
+}
+```
+**Note**
+
+When there are parameters listed into the comment the code snippet should be added before them in order to be parsed correctly.
+
+## Options
+
+```
+/* type="string|number|null" Gets sets how the height of the control can be set.
+
+	```
+				
+	$("#data").igEditor({
+		property1: 20
+	})
+				
+	```
+	string The height width can be set in pixels (px) and percentage (%).
+	number The height width can be set as a number in pixels.
+	null type="object" Will fit the tree inside its parent container, if no other widths are defined.
+	
+*/
+property1: null
+```
+
+**Note**
+
+In case of enum property, the code snippet should be inserted before the definition of the members – like is shown in the example. 
+ 
+## Events
+```
+/*	cancel="false" fired before databinding is performed 
+
+	```
+	$(document).delegate(".selector", "igtexteditorblur", function (evt) {
+ 
+		//return browser event
+		evt.originalEvent;
+	});
+ 
+	//Initialize
+	$(".selector").igTextEditor({
+		blur: function (evt) {
+		
+		} 
+	});
+	```
+	Function takes arguments evt and ui.
+	Use ui.owner to get a reference to the tree performing databinding.
+*/
+dataBinding: "dataBinding"
+```
+
