@@ -181,7 +181,8 @@ The API parser supports two types of links inside description of option/method/e
 The API Parser now supports option/event/method link reference inside description.
 
 For example if the iggrid has option autoGenerateColumns with description which talks about columns and we need a link to columns option - the link format inside the description should be as it follows:
-`[columns]("ui.iggrid#options:columns")`
+`[columns](ui.iggrid#options:columns)`  
+The API option reference is constructed as follows `<full_widget_name>#options:<path_to_option>`
 
 # Code Snippets inside comments
 
