@@ -263,3 +263,130 @@ In case of enum property, the code snippet should be inserted before the definit
 dataBinding: "dataBinding"
 ```
 
+# Replace Component Name in code snippets 
+Api Parser supports component name replacement. This feature is useful when you have derived widget and you don’t have to update the code snippet except the widget name – now you only need to use **%%WidgetName%%**, or **%%WidgetNameLowered%%** inside your code snippet and the API parser will automatically replace the pattern with the corresponding value.  
+
+## Widget Example 
+
+Let’s say we have igBaseEditor and igTextEditor which derives from the first one and we have the following code snippet into the base widget: 
+```
+    ```
+        $(document).delegate(".selector", "%%WidgetNameLowered%%blur", function (evt) { 
+        //return browser event 
+            evt.originalEvent; 
+        }); 
+        //Initialize 
+
+        $(".selector").%%WidgetName%%({ 
+            blur: function (evt) { 
+              ... 
+            } 
+        });
+    ```
+```
+
+The parsed CDATA into the xml will be the following 
+
+igBaseEditor: 
+```
+    ```
+        <codeSamples><![CDATA[  
+        $(document).delegate(".selector", "igbaseeditorblur", function (evt) { 
+          //return browser event 
+          evt.originalEvent; 
+        }); 
+
+        //Initialize 
+        $(".selector").igBaseEditor({ 
+            blur: function (evt) { 
+                ... 
+            } 
+        }); 
+        ]]></codeSamples> 
+    ```
+```
+igTextEditor: 
+```
+    ```
+    <codeSamples><![CDATA[  
+    $(document).delegate(".selector", "igtexteditorblur", function (evt) { 
+      
+        //return browser event 
+        evt.originalEvent; 
+    });
+
+    //Initialize 
+    $(".selector").igTextEditor({ 
+        blur: function (evt) { 
+            ... 
+        } 
+    }); 
+    ]]></codeSamples> 
+    ```
+```
+## Class Example 
+
+In non-visual components like dataSource the component name is a little bit different. For example in case the component which has been parsed is DataSource the pattern will be replaced with the following value: **ig.DataSource** 
+
+If we have igDatasource and igXMLDatasource which derives from the first and we have the following snippet into the base class:  
+
+```
+    ```
+    $.%%WidgetName%%({ 
+        data: [
+            { 
+                id: 1, 
+                name: John 
+            }, 
+            { 
+                id: 2, 
+                name: Michael 
+            }
+        ] 
+    }); 
+    ```
+```
+
+The parsed CDATA into the xml will be the following: 
+
+DataSource 
+```
+    ```
+    <codeSamples><![CDATA[  
+    $.ig.DataSource({ 
+        data: [
+            { 
+                id: 1, 
+                name: John 
+            }, 
+            { 
+                id: 2, 
+                name: Michael 
+            }
+        ] 
+    }); 
+    ]]></codeSamples> 
+    ```
+```
+
+XMLDataSource 
+
+```
+    ```
+    <codeSamples><![CDATA[  
+    $.ig.XmlDataSource({ 
+        data: [
+            { 
+                id: 1, 
+                name: John 
+            }, 
+            { 
+                id: 2, 
+                name: Michael 
+            }
+        ] 
+    }); 
+    ]]></codeSamples> 
+
+    ```
+```
