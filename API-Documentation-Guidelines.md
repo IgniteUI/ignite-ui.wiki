@@ -390,3 +390,76 @@ XMLDataSource
 
     ```
 ```
+
+# Replace Parent Component Name in code snippets
+API parser supports defining parent widget name for every widget – then the parent widget name can be used for replacement into code snippets. The name should be defined using the parentWidgetName= flag followed by the widget name enclosed between double quotes (“). Here is an example:
+```
+$.widget("ui.igTreeGridPaging", $.ui.igGridPaging, {
+		/* parentWidgetName="igTreeGrid"*/
+		css: {
+//Widget definition goes here
+
+```
+
+If we have the above definition and the following code snippet: 
+
+```
+    ```
+	//Bind after initialization
+	$(document).delegate(".selector", "%%WidgetNameLowered%%contextrowrendering", function (evt, ui) {
+	//return the triggered event
+		evt;
+
+		//	Get a reference to the %%WidgetName%% widget that fired the event
+		ui.owner;
+
+		//	Get a reference to the first data row
+		ui.dataRow;
+
+		//	Get current page index
+		ui.currentPageIndex;
+
+		//	Get the current context row mode.
+		ui.owner.contextRowMode;
+
+	});
+
+	//Initialize
+	$(".selector").%%ParentWidgetName%%({
+		features: [{
+			name: "Paging",
+			contextRowRendering: function (evt, ui) { ... }
+		}]
+	});
+    ```
+```
+The result after the parsing will be as it follows: 
+
+```
+//Bind after initialization
+$(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
+//return the triggered event
+	evt;
+
+	//	Get a reference to the igTreeGridPaging widget that fired the event
+	ui.owner;
+
+	//	Get a reference to the first data row
+	ui.dataRow;
+
+	//	Get current page index
+	ui.currentPageIndex;
+
+	//	Get the current context row mode.
+	ui.owner.contextRowMode;
+
+});
+
+//Initialize
+$(".selector").igTreeGrid({
+	features: [{
+		name: "Paging",
+		contextRowRendering: function (evt, ui) { ... }
+	}]
+});
+```
