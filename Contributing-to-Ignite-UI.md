@@ -19,6 +19,15 @@ When fixing a bug you need to follow these guidelines:
    * Title: `<Issue Number> <Change Title>` Description: `closes <Issue Number> <Longer Description>`
    * e.g. Title: `#123 Changing foo to bar` Description: `closes #123`
 
+When bug fixes are applicable to multiple branches, there will be additional steps between 3 and 4. So if let’s say we have a 16.2, 17.1, and a master branch the process will look like this:
+
+1.	If the bug is in 16.2, then switch the branch your branching from to 16.2.
+2.	Commit your changes to your branch.
+3.	PR to the 16.2 branch.
+4.	PR to the 17.1 branch.
+5.	PR to master.
+
+
 
 # New feature development
 In order to contribute code to a new feature, you need to follow these guidelines.
