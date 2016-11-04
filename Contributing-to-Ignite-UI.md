@@ -7,6 +7,11 @@ Ignite UI OSS version accepts contributions, as long as they follow the guidelin
 
 Your pull request will undergo a review and if approved will be merged. All checks for the pull request should pass before a pull request is merged.
 
+In order to perform all the necessary checks before pulling your changes in, you need to run
+
+    npm install
+    grunt verify
+
 # Fixing a bug  
 When fixing a bug you need to follow these guidelines:
 
