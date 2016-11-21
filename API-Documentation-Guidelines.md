@@ -463,3 +463,48 @@ $(".selector").igTreeGrid({
 	}]
 });
 ```
+
+# Detailed descriptions for event arguments
+
+The API parser supports detailed description for event arguments. 
+
+## Event argument name
+In order to extract the event argument from the description the parser needs ***eventArgument*** flag followed by the argument name enclosed in quotes. Here is an example:
+
+## Event argument type
+In order to extract the event argument type from the description the parser needs ***argType*** flag followed by the event argument type name enclosed in quotes. The supported event argument types are listed in the table. 
+## Event argument description
+The description for the event argument is extracted after the name and type flags. 
+
+Here is an code example which shows the usage of the three parts of the detailed description explained above. 
+
+````
+eventArgument="evt" argType="event" Jquery event
+````
+
+
+## Event argument child name
+The parser supports child event argulments. The only criteria the parser is using is the period (.) into the event argument name - where the value before the period is considered as a parent event argument. All the features exmplained for the event arguments from the above are valid for the child arguments too. 
+
+````
+eventArgument="ui.dataRow" argType="$" The argument description of ***dataRow*** child argument.
+eventArgument="ui.currentPageIndex" argType="number" The argument description of ***currentPageIndex*** child argument.
+eventArgument="ui.domEl" argType="dom" The argument description of ***domEl*** child argument.
+````
+## Event argument types
+
+The table below lists the event argumet types supported by the API parser. The table consists of three columns. The first column is the key used by the parser to extract the event argument type from the comment. The second column is the event argument type shown in the API when the document is generated. The third column is the url used as link for the event argument type when generating the anchor tag. 
+
+|Key |Name Value| URL|
+|----|----------|----|
+|string|String|http://api.jquery.com/Types/#String|
+|event|Event|http://api.jquery.com/Types/#Event|
+|number|Number|http://api.jquery.com/Types/#Number|
+|$|jQuery|http://api.jquery.com/Types/#jQuery|
+|bool|Bool|http://api.jquery.com/Types/#Boolean|
+|date|Date|http://api.jquery.com/Types/#Date|
+|dom|domElement|http://www.w3schools.com/jsref/dom_obj_all.asp|
+|jquery|jQuery|http://api.jquery.com/Types/#jQuery|
+|array|Array|http://api.jquery.com/Types/#Array|
+|function|Function|http://api.jquery.com/Types/#Function|
+|object|Object|http://api.jquery.com/Types/#Object|
