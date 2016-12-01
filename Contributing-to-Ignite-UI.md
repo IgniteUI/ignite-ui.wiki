@@ -43,6 +43,7 @@ When fixing a bug you need to follow these guidelines:
 4. Pull request your changes and reference the issue. Use the following title/description format.
    * Title: `<Issue Number> <Change Title>` Description: `closes <Issue Number> <Longer Description>`
    * e.g. Title: `#123 Changing foo to bar` Description: `closes #123`
+5. Don't forget to make the necessary status updates, as described in the workflow section.
 
 When bug fixes are applicable to multiple branches, there will be additional steps between 3 and 4. So if let’s say we have a 16.2, 17.1, and a master branch the process will look like this:
 
@@ -52,8 +53,6 @@ When bug fixes are applicable to multiple branches, there will be additional ste
 4.	PR to the 17.1 branch.
 5.	PR to master.
 
-
-
 # New feature development
 In order to contribute code to a new feature, you need to follow these guidelines.
 
@@ -62,6 +61,17 @@ In order to contribute code to a new feature, you need to follow these guideline
 3. Document all newly added public methods, events, and options [Documentation Guideline](https://github.com/IgniteUI/ignite-ui/wiki/API-Documentation-Guidelines)
 4. Make sure all static code analysis and unit tests pass before opening a pull request
 5. Reference the issue you've been working on in your pull request
+6. Don't forget to make the necessary status updates, as described in the workflow section.
+
+# Testing
+In order to test a pull request that is awaiting test, perform the following actions.
+
+1. Checkout the master branch locally.
+2. Verify that the issue describes correctly the current behavior of the feature/control.
+3. If you reproduce the issue, checkout the pull request locally.
+4. Verify that the expected behavior is observed with the changes in the pull request.
+5. Return the pull request in a not fixed state if you're still reproducing the issue.
+6. Don't forget to make the necessary status updates, as described in the workflow section.
 
 
 
