@@ -66,7 +66,11 @@ In order to contribute code to a new feature, you need to follow these guideline
 # Testing
 In order to test a pull request that is awaiting test, perform the following actions.
 
-1. Checkout the master branch locally.
+1. Checkout the branch the pull request originates from locally.
+```
+git checkout -b dkamburov-master master
+git pull https://github.com/dkamburov/ignite-ui.git master
+```
 2. Verify that the issue describes correctly the current behavior of the feature/control.
 3. If you reproduce the issue, checkout the pull request locally.
 4. Verify that the expected behavior is observed with the changes in the pull request.
