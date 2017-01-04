@@ -47,11 +47,14 @@ When fixing a bug you need to follow these guidelines:
 
 When bug fixes are applicable to multiple branches, there will be additional steps between 3 and 4. So if let’s say we have a 16.2, 17.1, and a master branch the process will look like this:
 
-1.	If the bug is in 16.2, then switch the branch your branching from to 16.2.
-2.	Commit your changes to your branch.
-3.	PR to the 16.2 branch.
-4.	PR to the 17.1 branch.
-5.	PR to master.
+1.	If the bug is in 16.2, then switch the branch your branching from to 16.2. For code example purposes let's say the new branch is called `fixing-bug-162`.
+2.	Commit your changes to your `fixing-bug-162` branch.
+3.	Push and PR to the 16.2 branch.
+4.	Switch to the 17.1 branch.
+5.      Create a new branch.  For code example purposes let's say the new branch is called `fixing-bug-171`.
+6.      Cherry pick your commit from the `fixing-bug-162` branch: `git cherry-pick fixing-bug-162`
+7.      Push to your `fixing-bug-171` branch and PR to the 17.1 branch.
+8.	Repeat steps 4-7 for all other applicable branches including `master`.
 
 # New feature development
 In order to contribute code to a new feature, you need to follow these guidelines.
