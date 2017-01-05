@@ -66,19 +66,19 @@ In order to contribute code to a new feature, you need to follow these guideline
 5. Reference the issue you've been working on in your pull request
 6. Don't forget to make the necessary status updates, as described in the workflow section.
 
-# Testing
+# Testing a PR
 In order to test a pull request that is awaiting test, perform the following actions.
 
-1. Checkout the branch the pull request originates from locally.
-```
-git checkout -b dkamburov-master master
-git pull https://github.com/dkamburov/ignite-ui.git master
-```
+1. Checkout the master branch locally. *Depending on the PR target this can also be a version branch.*
 2. Verify that the issue describes correctly the current behavior of the feature/control.
 3. If you reproduce the issue, checkout the pull request locally.
+
+  Replace the `<PULL_ID>` with the respective pull number in the following:
+  ```bash
+  git fetch IgniteUI +refs/pull/<PULL_ID>/merge
+  git checkout -qf FETCH_HEAD
+  ```
+  > Note that the above assumes the remote for this repo is "IgniteUI" but "https://github.com/IgniteUI/ignite-ui.git" can be used as well. This uses a detached and temporary ref to quickly get PR merged state the same as the CI builds so there's no branch to dispose of after switching away. If you do want to make some changes, consider creating a branch from the pull request one or check out the [Checking out pull requests locally](https://help.github.com/articles/checking-out-pull-requests-locally/) article.
 4. Verify that the expected behavior is observed with the changes in the pull request.
 5. Return the pull request in a not fixed state if you're still reproducing the issue.
 6. Don't forget to make the necessary status updates, as described in the workflow section.
-
-
-
