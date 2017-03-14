@@ -469,8 +469,7 @@ $(".selector").igTreeGrid({
 The API parser supports detailed description for event arguments. 
 
 ## Event argument name
-In order to extract the event argument from the description the parser needs ***eventArgument*** flag followed by the argument name enclosed in quotes. Here is an example:
-
+In order to extract the event argument from the description the parser needs ***eventArgument*** flag followed by the argument name enclosed in quotes. 
 ## Event argument type
 In order to extract the event argument type from the description the parser needs ***argType*** flag followed by the event argument type name enclosed in quotes. The supported event argument types are listed in the table. 
 ## Event argument description
